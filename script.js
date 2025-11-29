@@ -611,10 +611,22 @@ if (particleCanvas) {
         }
 
         draw() {
-            ctx.fillStyle = `rgba(102, 126, 234, ${this.opacity})`;
+            // Vibrant STEM colors for particles
+            const colors = [
+                '0, 217, 255',    // Cyan
+                '124, 58, 237',   // Purple
+                '255, 107, 53',   // Orange
+                '16, 185, 129'    // Green
+            ];
+            const colorIndex = Math.floor(Math.random() * colors.length);
+            ctx.fillStyle = `rgba(${colors[colorIndex]}, ${this.opacity})`;
             ctx.beginPath();
             ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
             ctx.fill();
+
+            // Add glow effect
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = `rgba(${colors[colorIndex]}, 0.5)`;
         }
     }
 
@@ -631,9 +643,17 @@ if (particleCanvas) {
                 const dy = particles[i].y - particles[j].y;
                 const distance = Math.sqrt(dx * dx + dy * dy);
 
-                if (distance < 100) {
-                    ctx.strokeStyle = `rgba(102, 126, 234, ${0.1 * (1 - distance / 100)})`;
-                    ctx.lineWidth = 1;
+                if (distance < 120) {
+                    // Multi-color connections
+                    const gradient = ctx.createLinearGradient(
+                        particles[i].x, particles[i].y,
+                        particles[j].x, particles[j].y
+                    );
+                    gradient.addColorStop(0, `rgba(0, 217, 255, ${0.15 * (1 - distance / 120)})`);
+                    gradient.addColorStop(1, `rgba(124, 58, 237, ${0.15 * (1 - distance / 120)})`);
+
+                    ctx.strokeStyle = gradient;
+                    ctx.lineWidth = 1.5;
                     ctx.beginPath();
                     ctx.moveTo(particles[i].x, particles[i].y);
                     ctx.lineTo(particles[j].x, particles[j].y);
