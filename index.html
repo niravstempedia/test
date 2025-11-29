@@ -16,8 +16,8 @@
     <nav class="navbar" id="navbar">
         <div class="container">
             <div class="nav-brand">
-                <i class="fas fa-graduation-cap"></i>
-                <span>EduPortfolio</span>
+                <i class="fas fa-robot"></i>
+                <span>STEM Educator</span>
             </div>
             <button class="nav-toggle" id="navToggle">
                 <span></span>
@@ -38,6 +38,14 @@
 
     <!-- Hero Section -->
     <section id="home" class="hero">
+        <canvas id="particleCanvas" class="particle-canvas"></canvas>
+        <div class="circuit-background"></div>
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
         <div class="hero-particles"></div>
         <div class="container hero-content">
             <div class="hero-text">
@@ -70,9 +78,40 @@
                 </div>
             </div>
             <div class="hero-image">
-                <div class="image-frame">
-                    <div class="image-placeholder">
-                        <i class="fas fa-user-graduate"></i>
+                <div class="robot-container">
+                    <svg class="robot-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="robotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Robot Head -->
+                        <rect x="60" y="40" width="80" height="70" rx="10" fill="url(#robotGrad)" class="robot-head"/>
+                        <!-- Antenna -->
+                        <line x1="100" y1="40" x2="100" y2="25" stroke="#667eea" stroke-width="3" class="antenna"/>
+                        <circle cx="100" cy="22" r="5" fill="#f59e0b" class="antenna-bulb"/>
+                        <!-- Eyes -->
+                        <circle cx="80" cy="65" r="8" fill="#fff" class="eye-left"/>
+                        <circle cx="120" cy="65" r="8" fill="#fff" class="eye-right"/>
+                        <circle cx="82" cy="65" r="4" fill="#333" class="pupil-left"/>
+                        <circle cx="122" cy="65" r="4" fill="#333" class="pupil-right"/>
+                        <!-- Mouth -->
+                        <rect x="85" y="90" width="30" height="10" rx="5" fill="#333" opacity="0.3"/>
+                        <!-- Body -->
+                        <rect x="50" y="115" width="100" height="60" rx="8" fill="url(#robotGrad)" class="robot-body"/>
+                        <!-- Control Panel -->
+                        <circle cx="80" cy="140" r="6" fill="#10b981" opacity="0.8" class="led led-1"/>
+                        <circle cx="100" cy="140" r="6" fill="#f59e0b" opacity="0.8" class="led led-2"/>
+                        <circle cx="120" cy="140" r="6" fill="#ef4444" opacity="0.8" class="led led-3"/>
+                        <!-- Arms -->
+                        <rect x="30" y="125" width="15" height="40" rx="7" fill="url(#robotGrad)" class="arm-left"/>
+                        <rect x="155" y="125" width="15" height="40" rx="7" fill="url(#robotGrad)" class="arm-right"/>
+                    </svg>
+                    <div class="tech-rings">
+                        <div class="ring ring-1"></div>
+                        <div class="ring ring-2"></div>
+                        <div class="ring ring-3"></div>
                     </div>
                 </div>
             </div>
@@ -137,6 +176,143 @@
                                 <h4>Master's in Curriculum & Instruction</h4>
                                 <p>Columbia University, 2010</p>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Impact Section -->
+    <section id="impact" class="impact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Social Impact & Innovation</h2>
+                <p class="section-subtitle">Making a Difference in STEM Education</p>
+            </div>
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <div class="impact-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="impact-metric">
+                        <span class="metric-number" data-count="2500">0</span>
+                        <span class="metric-plus">+</span>
+                    </div>
+                    <h3>Students Empowered</h3>
+                    <p>Lives transformed through innovative STEM education</p>
+                    <div class="progress-ring">
+                        <svg width="120" height="120">
+                            <circle cx="60" cy="60" r="54" class="progress-ring-circle"></circle>
+                        </svg>
+                    </div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-icon">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <div class="impact-metric">
+                        <span class="metric-number" data-count="50">0</span>
+                        <span class="metric-plus">+</span>
+                    </div>
+                    <h3>Schools Reached</h3>
+                    <p>Educational institutions using our curriculum</p>
+                    <div class="progress-ring">
+                        <svg width="120" height="120">
+                            <circle cx="60" cy="60" r="54" class="progress-ring-circle"></circle>
+                        </svg>
+                    </div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="impact-metric">
+                        <span class="metric-number" data-count="95">0</span>
+                        <span class="metric-plus">%</span>
+                    </div>
+                    <h3>Success Rate</h3>
+                    <p>Students achieving their learning goals</p>
+                    <div class="progress-ring">
+                        <svg width="120" height="120">
+                            <circle cx="60" cy="60" r="54" class="progress-ring-circle"></circle>
+                        </svg>
+                    </div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="impact-metric">
+                        <span class="metric-number" data-count="15">0</span>
+                        <span class="metric-plus">+</span>
+                    </div>
+                    <h3>Community Projects</h3>
+                    <p>Free STEM workshops for underserved communities</p>
+                    <div class="progress-ring">
+                        <svg width="120" height="120">
+                            <circle cx="60" cy="60" r="54" class="progress-ring-circle"></circle>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Visualization -->
+            <div class="skills-section">
+                <h3 class="skills-title">Technical Expertise</h3>
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Robotics & Engineering</span>
+                            <span class="skill-percentage">95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="95"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Programming & Coding</span>
+                            <span class="skill-percentage">90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="90"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Curriculum Development</span>
+                            <span class="skill-percentage">98%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="98"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Educational Technology</span>
+                            <span class="skill-percentage">92%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="92"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">3D Printing & Fabrication</span>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="85"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">AI & Machine Learning</span>
+                            <span class="skill-percentage">88%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="88"></div>
                         </div>
                     </div>
                 </div>
@@ -581,6 +757,12 @@
             </div>
         </div>
     </footer>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor">
+        <div class="cursor-dot"></div>
+        <div class="cursor-outline"></div>
+    </div>
 
     <script src="script.js"></script>
 </body>

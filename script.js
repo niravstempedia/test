@@ -13,6 +13,13 @@ const nextBtn = document.getElementById('nextBtn');
 const sliderDots = document.getElementById('sliderDots');
 const contactForm = document.getElementById('contactForm');
 
+// New Elements
+const cursorDot = document.querySelector('.cursor-dot');
+const cursorOutline = document.querySelector('.cursor-outline');
+const particleCanvas = document.getElementById('particleCanvas');
+const skillBars = document.querySelectorAll('.skill-progress');
+const impactMetrics = document.querySelectorAll('.metric-number');
+
 // ========================================
 // Navbar Scroll Effect
 // ========================================
@@ -517,9 +524,222 @@ if ('IntersectionObserver' in window) {
 }
 
 // ========================================
+// Custom Cursor
+// ========================================
+
+let mouseX = 0;
+let mouseY = 0;
+let cursorDotX = 0;
+let cursorDotY = 0;
+let cursorOutlineX = 0;
+let cursorOutlineY = 0;
+
+document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+});
+
+function animateCursor() {
+    // Smooth cursor dot
+    cursorDotX += (mouseX - cursorDotX) * 0.9;
+    cursorDotY += (mouseY - cursorDotY) * 0.9;
+
+    // Smooth cursor outline with delay
+    cursorOutlineX += (mouseX - cursorOutlineX) * 0.15;
+    cursorOutlineY += (mouseY - cursorOutlineY) * 0.15;
+
+    if (cursorDot && cursorOutline) {
+        cursorDot.style.left = cursorDotX + 'px';
+        cursorDot.style.top = cursorDotY + 'px';
+
+        cursorOutline.style.left = cursorOutlineX + 'px';
+        cursorOutline.style.top = cursorOutlineY + 'px';
+    }
+
+    requestAnimationFrame(animateCursor);
+}
+
+animateCursor();
+
+// Cursor interactions
+document.querySelectorAll('a, button, .btn').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+        if (cursorDot && cursorOutline) {
+            cursorDot.style.transform = 'translate(-50%, -50%) scale(1.5)';
+            cursorOutline.style.transform = 'translate(-50%, -50%) scale(1.5)';
+        }
+    });
+
+    el.addEventListener('mouseleave', () => {
+        if (cursorDot && cursorOutline) {
+            cursorDot.style.transform = 'translate(-50%, -50%) scale(1)';
+            cursorOutline.style.transform = 'translate(-50%, -50%) scale(1)';
+        }
+    });
+});
+
+// ========================================
+// Particle System
+// ========================================
+
+if (particleCanvas) {
+    const ctx = particleCanvas.getContext('2d');
+    particleCanvas.width = window.innerWidth;
+    particleCanvas.height = window.innerHeight;
+
+    const particles = [];
+    const particleCount = 100;
+
+    class Particle {
+        constructor() {
+            this.x = Math.random() * particleCanvas.width;
+            this.y = Math.random() * particleCanvas.height;
+            this.size = Math.random() * 2 + 1;
+            this.speedX = Math.random() * 0.5 - 0.25;
+            this.speedY = Math.random() * 0.5 - 0.25;
+            this.opacity = Math.random() * 0.5 + 0.2;
+        }
+
+        update() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+
+            if (this.x > particleCanvas.width) this.x = 0;
+            if (this.x < 0) this.x = particleCanvas.width;
+            if (this.y > particleCanvas.height) this.y = 0;
+            if (this.y < 0) this.y = particleCanvas.height;
+        }
+
+        draw() {
+            ctx.fillStyle = `rgba(102, 126, 234, ${this.opacity})`;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+
+    function initParticles() {
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+    }
+
+    function connectParticles() {
+        for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+                const dx = particles[i].x - particles[j].x;
+                const dy = particles[i].y - particles[j].y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                if (distance < 100) {
+                    ctx.strokeStyle = `rgba(102, 126, 234, ${0.1 * (1 - distance / 100)})`;
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(particles[i].x, particles[i].y);
+                    ctx.lineTo(particles[j].x, particles[j].y);
+                    ctx.stroke();
+                }
+            }
+        }
+    }
+
+    function animateParticles() {
+        ctx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+
+        particles.forEach(particle => {
+            particle.update();
+            particle.draw();
+        });
+
+        connectParticles();
+        requestAnimationFrame(animateParticles);
+    }
+
+    initParticles();
+    animateParticles();
+
+    window.addEventListener('resize', () => {
+        particleCanvas.width = window.innerWidth;
+        particleCanvas.height = window.innerHeight;
+    });
+}
+
+// ========================================
+// Skills Bar Animation
+// ========================================
+
+let skillsAnimated = false;
+
+function animateSkills() {
+    if (skillsAnimated) return;
+
+    const skillsSection = document.querySelector('.skills-section');
+    if (!skillsSection) return;
+
+    const skillsPosition = skillsSection.getBoundingClientRect().top;
+    const screenPosition = window.innerHeight;
+
+    if (skillsPosition < screenPosition - 100) {
+        skillsAnimated = true;
+
+        skillBars.forEach(bar => {
+            const progress = bar.getAttribute('data-progress');
+            setTimeout(() => {
+                bar.style.width = progress + '%';
+            }, 100);
+        });
+    }
+}
+
+window.addEventListener('scroll', animateSkills);
+window.addEventListener('load', animateSkills);
+
+// ========================================
+// Impact Metrics Counter
+// ========================================
+
+let impactAnimated = false;
+
+function animateImpactMetrics() {
+    if (impactAnimated) return;
+
+    const impactSection = document.querySelector('.impact');
+    if (!impactSection) return;
+
+    const impactPosition = impactSection.getBoundingClientRect().top;
+    const screenPosition = window.innerHeight;
+
+    if (impactPosition < screenPosition - 100) {
+        impactAnimated = true;
+
+        impactMetrics.forEach(metric => {
+            const target = parseInt(metric.getAttribute('data-count'));
+            const duration = 2000;
+            const increment = target / (duration / 16);
+            let current = 0;
+
+            const updateCounter = () => {
+                current += increment;
+                if (current < target) {
+                    metric.textContent = Math.floor(current);
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    metric.textContent = target;
+                }
+            };
+
+            updateCounter();
+        });
+    }
+}
+
+window.addEventListener('scroll', animateImpactMetrics);
+window.addEventListener('load', animateImpactMetrics);
+
+// ========================================
 // Console Message
 // ========================================
 
-console.log('%c👋 Welcome to my portfolio!', 'color: #667eea; font-size: 20px; font-weight: bold;');
+console.log('%c🤖 Welcome to my STEM Educator Portfolio!', 'color: #667eea; font-size: 20px; font-weight: bold;');
 console.log('%cInterested in the code? Check out the repository!', 'color: #64748b; font-size: 14px;');
 console.log('%c💡 Tip: Try the Konami Code for a surprise!', 'color: #f59e0b; font-size: 12px;');
